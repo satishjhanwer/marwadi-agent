@@ -61,6 +61,7 @@ The sections below (Start Here, Patterns, Anti-Patterns, etc.) remain the canoni
 - `app/api/stop-conversation/route.ts`: stops the agent session.
 - `components/LandingPage.tsx`: session bootstrap, RTM setup, provider wiring, and conversation lifecycle.
 - `components/ConversationComponent.tsx`: RTC join, mic publication, `AgoraVoiceAI` init, transcript state, and renewals.
+- `components/NaniAvatar.tsx`: animated Nani (replaces the uikit visualizer); poses follow the agent state and her mouth follows the remote audio level. Animations are in `app/globals.css`.
 - `components/QuickstartConversationLayout.tsx`: in-call header, transcript rail, and controls dock.
 - `components/QuickstartPipelineMetrics.tsx`: per-stage latency chips (not rendered).
 - `components/QuickstartTranscriptPanel.tsx`: live transcript rail.

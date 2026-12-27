@@ -32,6 +32,7 @@ With the Agora CLI, `agora init <name> --recipe agora-gemini-mllm-nextjs` fills 
 
 - The browser joins an Agora RTC channel and gets its token from `/api/generate-agora-token`.
 - `/api/invite-agent` starts the agent on Gemini Live 1 in that channel through the `agora-agents` SDK. Nani greets you first.
+- The animated Nani (`components/NaniAvatar.tsx`) moves her mouth with the live audio level and changes pose when she talks, listens or thinks.
 - Transcripts, connection status and errors arrive over Agora RTM.
 - `/api/stop-conversation` stops the agent.
 

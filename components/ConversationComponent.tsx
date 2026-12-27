@@ -21,7 +21,6 @@ import {
   type UserTranscription,
   type AgentTranscription,
 } from 'agora-agent-client-toolkit';
-import { AgentVisualizer } from 'agora-agent-uikit';
 import { MicButtonWithVisualizer } from 'agora-agent-uikit/rtc';
 import { DEFAULT_AGENT_UID } from '@/lib/agora';
 import {
@@ -32,6 +31,7 @@ import {
   normalizeTranscript,
 } from '@/lib/conversation';
 import { MicrophoneSelector } from './MicrophoneSelector';
+import { NaniAvatar } from './NaniAvatar';
 import {
   getConversationIssueSeverity,
   type ConnectionIssue,
@@ -421,6 +421,16 @@ export default function ConversationComponent({
     [agentState, isAgentConnected, connectionState],
   );
 
+  // Nani's live loudness for lip sync. The track appears on the user object once
+  // RemoteUser subscribes, so look it up on each read.
+  const getNaniVolume = useCallback(
+    () =>
+      remoteUsers
+        .find((user) => user.uid.toString() === agentUID)
+        ?.audioTrack?.getVolumeLevel() ?? 0,
+    [remoteUsers, agentUID],
+  );
+
   /**
    * Mute/unmute via track.setEnabled() only — usePublish owns publish state.
    * If we also unpublish in the toggle, usePublish and the button fight each other
@@ -481,11 +491,11 @@ export default function ConversationComponent({
       }
       visualizer={
         <div
-          className="relative flex h-full min-h-[20rem] w-full max-w-4xl items-center justify-center"
+          className="relative flex h-full min-h-0 w-full max-w-4xl items-center justify-center"
           role="region"
           aria-label="Nani's speaking status"
         >
-          <AgentVisualizer state={visualizerState} size="lg" />
+          <NaniAvatar state={visualizerState} getVolume={getNaniVolume} className="absolute inset-0" />
           {remoteUsers.map((user) => (
             <div key={user.uid} className="hidden">
               <RemoteUser user={user} />
