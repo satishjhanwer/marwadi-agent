@@ -1,10 +1,6 @@
-# agora-gemini-mllm-nextjs
+# धापू नानी री कहाणियां (Dhapu Nani's folk tales)
 
-A Next.js voice agent demo for Gemini Live Duplex 1 (`models/gemini-live-duplex-1`) and other Gemini Live models on Agora Conversational AI Engine. Talk to Ada, an Agora developer advocate, from your browser and see live transcripts.
-
-![Model dropdown and thinking-level slider](docs/images/quickstart.gif)
-
-The original standalone Gemini 3.8 version is on the [gemini-live-3.8](https://github.com/AgoraIO-Community/agora-gemini-mllm-nextjs/tree/gemini-live-3.8) branch.
+Talk to Dhapu, a Marwadi-speaking nani from Jodhpur, and listen to Rajasthani folk tales in your browser with a live transcript. Built with Next.js and Gemini Live 1 (`models/gemini-live-1`) on Agora Conversational AI Engine, from the `agora-gemini-mllm-nextjs` recipe.
 
 ## Prerequisites
 
@@ -35,29 +31,29 @@ With the Agora CLI, `agora init <name> --recipe agora-gemini-mllm-nextjs` fills 
 ## How it works
 
 - The browser joins an Agora RTC channel and gets its token from `/api/generate-agora-token`.
-- `/api/invite-agent` starts an agent for the selected model (Gemini Live Duplex 1 by default) in that channel through the `agora-agents` SDK. The agent greets you first.
+- `/api/invite-agent` starts the agent on Gemini Live 1 in that channel through the `agora-agents` SDK. Nani greets you first.
 - Transcripts, connection status and errors arrive over Agora RTM.
 - `/api/stop-conversation` stops the agent.
 
-The prompt, greeting and model settings are in `lib/agent-persona.ts` and `app/api/invite-agent/route.ts`.
+Dhapu's prompt, job and greeting are in `lib/agent-persona.ts`; switch `JOB` there to change what she does. The voice (`Aoede`) and model settings are in `app/api/invite-agent/route.ts`. The app only talks: it saves no stories or conversations.
 
 ## Models
 
-The pre-call screen has a model dropdown with five choices:
+The app always uses the default model and shows no model controls. `/api/invite-agent` still accepts these models:
 
 | Model | Model ID | SDK class | Thinking level | Notes |
 |---|---|---|---|---|
-| **Gemini Live Duplex 1** (default) | `models/gemini-live-duplex-1` | `GeminiLiveDuplex` | Optional | Full-duplex. English (en-US) only, server VAD only, no conversation history or text input, prebuilt voices only. |
-| Gemini Live 1 | `models/gemini-live-1` | `GeminiLive` | Optional | |
+| **Gemini Live 1** (default) | `models/gemini-live-1` | `GeminiLive` | Optional | |
+| Gemini Live Duplex 1 | `models/gemini-live-duplex-1` | `GeminiLiveDuplex` | Optional | Full-duplex. English (en-US) only, so it does not suit Marwadi. Server VAD only, no conversation history or text input, prebuilt voices only. |
 | Gemini 4 Live | `gemini-4-live` | `GeminiLive` | Optional | |
 | Gemini 3.8 Live | `models/gemini-3.8-live` | `GeminiLive` | Not supported | A thinking level returns 400. |
 | Gemini 3.8 Extended Thinking | `models/gemini-3.8-live-extended-thinking` | `GeminiLive` | Optional | |
 
 Gemini Live Duplex 1 and Gemini Live 1 need `agora-agents` 2.20.0 or later. The SDK also supports `gemini-4-live-translate` for speech translation; this demo is conversational and does not offer it.
 
-The dropdown sends the choice in the `model` field of `/api/invite-agent`, and the call screen shows which model is running. The route reads the Gemini Live 1 and Live Duplex 1 IDs from the SDK constants (`GeminiLiveModels.Live1`, `GeminiLiveDuplexModels.LiveDuplex1`). Gemini Live Duplex 1 uses the SDK's separate `GeminiLiveDuplex` vendor (`gemini_duplex`) and the recipe sends none of the unsupported settings. The default is `DEFAULT_MODEL` in `lib/gemini-live-models.ts`.
+Send the choice in the `model` field. The route reads the Gemini Live 1 and Live Duplex 1 IDs from the SDK constants (`GeminiLiveModels.Live1`, `GeminiLiveDuplexModels.LiveDuplex1`). Gemini Live Duplex 1 uses the SDK's separate `GeminiLiveDuplex` vendor (`gemini_duplex`) and the recipe sends none of the unsupported settings. The default is `DEFAULT_MODEL` in `lib/gemini-live-models.ts`.
 
-A thinking level slider (Default, Low, Medium or High) shows for Gemini Live Duplex 1, Gemini Live 1, Gemini 4 Live and Gemini 3.8 Extended Thinking. It is hidden for Gemini 3.8 Live, which has no thinking level, and switching to it clears any level. When no level is set, `thinking_level` is omitted and the model default applies.
+`thinking_level` (`low`, `medium` or `high`) is optional and omitted by the app, so the model default applies. `components/ModelSelect.tsx` and `components/ThinkingLevelChoice.tsx` are kept but not rendered.
 
 ## Verify
 

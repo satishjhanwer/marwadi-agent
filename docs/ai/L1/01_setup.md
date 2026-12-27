@@ -30,7 +30,7 @@ agora project doctor --deep
 - `NEXT_AGORA_APP_CERTIFICATE`: Agora App Certificate (server only).
 - `GOOGLE_API_KEY`: Gemini API key (server only).
 
-The agent UID is a constant in demo code. The agent speaks the greeting from `lib/agent-persona.ts` first. The pre-call UI has a model dropdown (Gemini Live Duplex 1 by default, Gemini Live 1, Gemini 4 Live, Gemini 3.8 Live, Gemini 3.8 Extended Thinking) and, for the models that support it, a thinking-level step slider (Default, Low, Medium, High; Default sends no `thinking_level`). Gemini 3.8 Live hides the slider and never sends a level.
+The agent UID is a constant in demo code. The agent speaks the greeting from `lib/agent-persona.ts` first. The UI has no model or thinking-level controls: it always uses Gemini Live 1 and sends no `thinking_level`.
 
 ## Primary Commands
 
@@ -63,7 +63,7 @@ Requires env/project binding:
   Local URL from startup output; two demos started together choose separate ports.
 - `pnpm run build && pnpm start` serves the standalone production build and
   also selects an available port.
-- Session starts from `QuickstartPreCallCard` (`Try it now`) and bootstraps token + RTM + invite flow.
+- Session starts from `QuickstartPreCallCard` (`Start a story`) and bootstraps token + RTM + invite flow.
 - If transcript or agent join fails, first run `agora project doctor --deep`.
 
 ## CI Expectations

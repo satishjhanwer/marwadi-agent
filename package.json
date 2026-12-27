@@ -1,7 +1,7 @@
 {
   "name": "agora-gemini-mllm-nextjs",
   "version": "0.1.0",
-  "description": "Next.js voice agent demo for Gemini Live (Gemini Live Duplex 1 by default, with Gemini Live 1, Gemini 4 Live and Gemini 3.8)",
+  "description": "Dhapu Nani: Marwadi folk tales by voice, on Gemini Live 1 and Agora Conversational AI",
   "private": true,
   "engines": {
     "node": ">=22"

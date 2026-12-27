@@ -1,4 +1,4 @@
-// Client-safe constants for the Gemini Live models (Gemini Live Duplex 1 by default).
+// Client-safe constants for the Gemini Live models (Gemini Live 1 by default).
 // This module must not import `agora-agents` (server-only). The invite route
 // checks these IDs against `GeminiLiveModels` from the SDK, and
 // `pnpm run verify:api` asserts that they stay in sync.
@@ -21,8 +21,8 @@ export type Gemini4LiveModel = typeof GEMINI_4_LIVE_MODEL;
 
 // Models the invite route accepts in the request's optional `model` field.
 export const SUPPORTED_MODELS = [
-  GEMINI_LIVE_DUPLEX_1_MODEL,
   GEMINI_LIVE_1_MODEL,
+  GEMINI_LIVE_DUPLEX_1_MODEL,
   GEMINI_4_LIVE_MODEL,
   GEMINI_38_LIVE_MODEL,
   GEMINI_38_LIVE_EXTENDED_THINKING_MODEL,
@@ -30,14 +30,14 @@ export const SUPPORTED_MODELS = [
 
 export type SupportedModel = (typeof SUPPORTED_MODELS)[number];
 
-// The model used when the request omits `model`, and the model the pre-call
-// picker starts on. Change this one constant to feature a different default.
+// The model used when the request omits `model`, as the UI always does.
+// Gemini Live Duplex 1 is English only, so it cannot speak Marwadi.
 export const DEFAULT_MODEL: SupportedModel = GEMINI_LIVE_1_MODEL;
 
-// Pre-call picker options, in display order.
+// Options for ModelSelect, in display order (not shown in the UI).
 export const MODEL_OPTIONS: ReadonlyArray<{ id: SupportedModel; label: string; hint: string }> = [
-  { id: GEMINI_LIVE_DUPLEX_1_MODEL, label: 'Gemini Live Duplex 1', hint: 'Default · English only · thinking level optional' },
-  { id: GEMINI_LIVE_1_MODEL, label: 'Gemini Live 1', hint: 'Thinking level optional' },
+  { id: GEMINI_LIVE_1_MODEL, label: 'Gemini Live 1', hint: 'Default · thinking level optional' },
+  { id: GEMINI_LIVE_DUPLEX_1_MODEL, label: 'Gemini Live Duplex 1', hint: 'English only · thinking level optional' },
   { id: GEMINI_4_LIVE_MODEL, label: 'Gemini 4 Live', hint: 'Thinking level optional' },
   { id: GEMINI_38_LIVE_MODEL, label: 'Gemini 3.8 Live', hint: 'Previous generation' },
   { id: GEMINI_38_LIVE_EXTENDED_THINKING_MODEL, label: 'Gemini 3.8 Extended Thinking', hint: 'Previous generation · thinking level optional' },

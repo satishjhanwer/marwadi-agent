@@ -2,139 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Light theme (default). Dark tokens apply when the OS prefers dark mode. */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* --- Agora light token set --- */
+  /* Jodhpur-blue night with saffron, turmeric and rani-pink accents. */
+  --background:       228 48% 11%;
+  --surface:          228 42% 15%;
+  --surface-elevated: 228 38% 19%;
 
-  /* Backgrounds */
-  --background:       220 20% 98%;
-  --surface:          220 18% 96%;
-  --surface-elevated: 220 16% 94%;
+  --card:             228 42% 16%;
+  --card-foreground:  38 60% 94%;
+  --popover:          228 38% 19%;
+  --popover-foreground: 38 60% 94%;
+  --muted:            228 42% 15%;
 
-  /* Semantic surface aliases */
-  --card:             0 0% 100%;
-  --card-foreground:  220 25% 12%;
-  --popover:          0 0% 100%;
-  --popover-foreground: 220 25% 12%;
-  --muted:            220 14% 94%;
+  --border:           228 32% 30%;
+  --input:            228 32% 30%;
 
-  /* Borders / inputs */
-  --border:           220 13% 88%;
-  --input:            220 13% 88%;
+  --foreground:       38 60% 94%;
+  --muted-foreground: 228 24% 72%;
 
-  /* Foreground */
-  --foreground:       220 25% 12%;
-  --muted-foreground: 220 10% 42%;
+  --primary:            32 96% 58%;
+  --primary-foreground: 228 48% 11%;
 
-  /* Brand — Agora cyan */
-  --primary:            194 100% 42%;
-  --primary-foreground: 220 25% 12%;
+  --secondary:            228 38% 19%;
+  --secondary-foreground: 38 60% 94%;
 
-  /* Secondary — quiet surface-level control */
-  --secondary:            220 14% 94%;
-  --secondary-foreground: 220 25% 12%;
-
-  /* Accent — same hue as primary */
-  --accent:            194 100% 42%;
-  --accent-foreground: 220 25% 12%;
+  --accent:            32 96% 58%;
+  --accent-foreground: 228 48% 11%;
 
   /* Destructive — end call, error states only */
-  --destructive:            0 72% 52%;
-  --destructive-foreground: 0 0% 100%;
+  --destructive:            0 90% 72%;
+  --destructive-foreground: 228 48% 11%;
 
-  /* Focus ring */
-  --ring: 194 100% 42%;
+  --ring: 32 96% 58%;
 
   /* Radius base (8px) */
   --radius: 0.5rem;
 
-  /* Charts */
-  --chart-1: 194 100% 42%;
-  --chart-2: 220 10% 45%;
-  --chart-3: 220 10% 35%;
-  --chart-4: 0 72% 52%;
-  --chart-5: 150 50% 40%;
+  --chart-1: 32 96% 58%;
+  --chart-2: 220 70% 65%;
+  --chart-3: 335 75% 62%;
+  --chart-4: 0 90% 72%;
+  --chart-5: 150 50% 50%;
 
-  /* Sidebar */
-  --sidebar-background:         0 0% 100%;
-  --sidebar-foreground:         220 25% 12%;
-  --sidebar-primary:            194 100% 42%;
-  --sidebar-primary-foreground: 220 25% 12%;
-  --sidebar-accent:             220 14% 94%;
-  --sidebar-accent-foreground:  220 25% 12%;
-  --sidebar-border:             220 13% 88%;
-  --sidebar-ring:               194 100% 42%;
+  --sidebar-background:         228 42% 15%;
+  --sidebar-foreground:         38 60% 94%;
+  --sidebar-primary:            32 96% 58%;
+  --sidebar-primary-foreground: 228 48% 11%;
+  --sidebar-accent:             228 38% 19%;
+  --sidebar-accent-foreground:  38 60% 94%;
+  --sidebar-border:             228 32% 30%;
+  --sidebar-ring:               32 96% 58%;
 
-  /*
-   * AgentVisualizer: same order as dark — cool/primary at bar bottom, soft mid, purple at top.
-   * Light: blue ≈ cyan role; dark: overridden below (cyan → soft → purple).
-   */
-  --viz-stop-1: 225 92% 50%;
-  --viz-stop-2: 220 14% 78%;
-  --viz-stop-3: 285 58% 48%;
+  /* AgentVisualizer ramp */
+  --viz-stop-1: 32 96% 58%;
+  --viz-stop-2: 46 95% 68%;
+  --viz-stop-3: 335 75% 62%;
 
   /* Font */
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-
-    /* --- Agora dark token set --- */
-
-    --background:       220 14% 5%;
-    --surface:          220 12% 9%;
-    --surface-elevated: 220 10% 13%;
-
-    --card:             220 12% 9%;
-    --card-foreground:  220 15% 95%;
-    --popover:          220 10% 13%;
-    --popover-foreground: 220 15% 95%;
-    --muted:            220 12% 9%;
-
-    --border:           220 10% 18%;
-    --input:            220 10% 18%;
-
-    --foreground:       220 15% 95%;
-    --muted-foreground: 220 10% 50%;
-
-    --primary:            194 100% 50%;
-    --primary-foreground: 220 14% 5%;
-
-    --secondary:            220 10% 13%;
-    --secondary-foreground: 220 15% 95%;
-
-    --accent:            194 100% 50%;
-    --accent-foreground: 220 14% 5%;
-
-    --destructive:            0 72% 58%;
-    --destructive-foreground: 0 0% 100%;
-
-    --ring: 194 100% 50%;
-
-    --chart-1: 194 100% 50%;
-    --chart-2: 220 10% 60%;
-    --chart-3: 220 10% 40%;
-    --chart-4: 0 72% 58%;
-    --chart-5: 150 60% 45%;
-
-    --sidebar-background:         220 12% 9%;
-    --sidebar-foreground:         220 15% 95%;
-    --sidebar-primary:            194 100% 50%;
-    --sidebar-primary-foreground: 220 14% 5%;
-    --sidebar-accent:             220 10% 13%;
-    --sidebar-accent-foreground:  220 15% 95%;
-    --sidebar-border:             220 10% 18%;
-    --sidebar-ring:               194 100% 50%;
-
-    /* Agent visualizer accent ramp used by the current conversation UI. */
-    --viz-stop-1: 194 100% 58%;
-    --viz-stop-2: 215 42% 72%;
-    --viz-stop-3: 272 62% 72%;
-  }
+/* Bandhani (tie-dye) dots: small rings on a diagonal grid. */
+.bandhani {
+  background-image:
+    radial-gradient(circle, transparent 2px, hsl(var(--primary) / 0.16) 2px 3px, transparent 3.5px),
+    radial-gradient(circle, transparent 2px, hsl(var(--viz-stop-3) / 0.18) 2px 3px, transparent 3.5px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
 }
 
 body {

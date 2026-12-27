@@ -31,7 +31,7 @@ The sections below (Start Here, Patterns, Anti-Patterns, etc.) remain the canoni
 - UI components: `agora-agent-uikit` for visualizer, transcript, and mic controls
 - Server SDK: `agora-agents` for managed agent session startup. pinned to the published release `2.20.0` (adds `GeminiLiveDuplex` and the Gemini Live 1 and Duplex 1 constants).
 - API routes: token generation, agent invite, chat, and stop routes live in `app/api`
-- Agent config: the demo defaults to Gemini Live Duplex 1 (`models/gemini-live-duplex-1`, English only); the request's `model` field can also select `models/gemini-live-1` (Gemini Live 1), `gemini-4-live`, `models/gemini-3.8-live` or `models/gemini-3.8-live-extended-thinking` (default in `DEFAULT_MODEL`, `lib/gemini-live-models.ts`). The pre-call UI has a model dropdown (`MODEL_OPTIONS`, a custom listbox in `components/ModelSelect.tsx`: Gemini Live Duplex 1 preselected, Gemini Live 1, Gemini 4 Live, Gemini 3.8 Live, Gemini 3.8 Extended Thinking) and the in-call pipeline chip shows the running model. It shows a thinking-level step slider (Default, Low, Medium, High) for every model except plain 3.8, hides it for plain 3.8 and clears the level on switching to it; the client builds the request with `buildModelRequestFields`. The route passes it as `thinkingLevel` -> `mllm.params.thinking_level` and omits it for Default. The route sends the greeting (`greetingMessage` -> `mllm.greeting_message`) and system prompt (`instructions` -> `mllm.params.instructions`) from `lib/agent-persona.ts`. The route maps the model to `GeminiLiveDuplexModels.LiveDuplex1` (via `GeminiLiveDuplex`) / `GeminiLiveModels.Live1` / `Live4` / `Live38` / `Live38ExtendedThinking`; a thinking level is rejected for plain 3.8; `models/gemini-live-duplex-1` is built with `GeminiLiveDuplex` (vendor `gemini_duplex`, SDK-supplied Interactions URL and server VAD) and the other models with `GeminiLive`; the GeminiLive models follow the SDK's GA Gemini MLLM path, so the SDK supplies `advanced_features.enable_mllm` (never `mllm.enable`, which suppresses RTM `message.metrics`), the default URL, `Puck` voice, and audio scenario, and picks the endpoint from the model name. GOOGLE_API_KEY is required.
+- Agent config: the app is a Marwadi folk-tale nani (Dhapu, `JOBS.nani` in `lib/agent-persona.ts`) on Gemini Live 1 (`models/gemini-live-1`, `DEFAULT_MODEL` in `lib/gemini-live-models.ts`). The UI sends no `model` or `thinking_level` and shows no model, thinking or latency controls; `ModelSelect`, `ThinkingLevelChoice` and `QuickstartPipelineMetrics` are kept but not rendered. The route still accepts `models/gemini-live-duplex-1` (English only), `gemini-4-live`, `models/gemini-3.8-live` and `models/gemini-3.8-live-extended-thinking`, plus an optional `thinking_level` -> `mllm.params.thinking_level` (rejected for plain 3.8). The route sends the greeting (`greetingMessage` -> `mllm.greeting_message`) and system prompt (`instructions` -> `mllm.params.instructions`). It maps the model to `GeminiLiveDuplexModels.LiveDuplex1` (via `GeminiLiveDuplex`, vendor `gemini_duplex`, SDK-supplied Interactions URL and server VAD) / `GeminiLiveModels.Live1` / `Live4` / `Live38` / `Live38ExtendedThinking` (via `GeminiLive`). The GeminiLive models use the `Aoede` voice and otherwise follow the SDK's GA Gemini MLLM path: the SDK supplies `advanced_features.enable_mllm` (never `mllm.enable`, which suppresses RTM `message.metrics`), the default URL and audio scenario, and picks the endpoint from the model name. GOOGLE_API_KEY is required.
 
 ## Supported Modes
 
@@ -62,13 +62,13 @@ The sections below (Start Here, Patterns, Anti-Patterns, etc.) remain the canoni
 - `components/LandingPage.tsx`: session bootstrap, RTM setup, provider wiring, and conversation lifecycle.
 - `components/ConversationComponent.tsx`: RTC join, mic publication, `AgoraVoiceAI` init, transcript state, and renewals.
 - `components/QuickstartConversationLayout.tsx`: in-call header, transcript rail, and controls dock.
-- `components/QuickstartPipelineMetrics.tsx`: per-stage latency chips from `AGENT_METRICS`.
+- `components/QuickstartPipelineMetrics.tsx`: per-stage latency chips (not rendered).
 - `components/QuickstartTranscriptPanel.tsx`: live transcript rail.
 - `lib/agora.ts`: shared agent UID defaults.
-- `lib/agent-persona.ts`: greeting and system prompt for all supported models (text shared with the Go and Python recipes).
+- `lib/agent-persona.ts`: Dhapu's greeting, system prompt and selectable `JOBS`.
 - `lib/gemini-live-models.ts`: client-safe model IDs, default model and thinking levels (must not import `agora-agents`).
-- `components/ModelSelect.tsx`: pre-call model picker (custom dropdown listbox with a name and hint per option).
-- `components/ThinkingLevelChoice.tsx`: pre-call thinking-level step slider (hidden for plain 3.8).
+- `components/ModelSelect.tsx`: model picker (not rendered).
+- `components/ThinkingLevelChoice.tsx`: thinking-level step slider (not rendered).
 - `lib/conversation.ts`: transcript normalization and visualizer state mapping.
 - `.env.local.example`: local environment template.
 - `scripts/verify-api-contracts.ts`: route contract verification.
@@ -133,7 +133,7 @@ useEffect(() => {
 - Keep token generation on `RtcTokenBuilder.buildTokenWithRtm`.
 - Keep transcript UID remapping aligned with the toolkit sentinel behavior.
 - Require GOOGLE_API_KEY for Gemini MLLM sessions.
-- Never hand-roll endpoint URLs, voices, or `agora-feature` headers; let the SDK route the model.
+- Never hand-roll endpoint URLs or `agora-feature` headers; let the SDK route the model.
 - Validate `thinking_level` (`low`/`medium`/`high`, omitted when unset) server-side; reject anything else, any `model` outside the five supported ones, and a thinking level with `models/gemini-3.8-live`, with `400`.
 - Keep README, AGENTS, and `docs/ai/` aligned with implementation changes.
 
@@ -176,7 +176,7 @@ pnpm run build
 - Do not call `localMicrophoneTrack.close()` manually; it breaks hook ownership.
 - Do not remove the `isReady` guard.
 - Do not set `reactStrictMode: false` as a workaround.
-- Do not add extra keys to the `/join` body (`idle_timeout`, `enable_tools`, `turn_detection`), and do not override the SDK defaults (`advanced_features.enable_mllm`, URL, voice, `audio_scenario`) and never add `mllm.enable` (it stops RTM `message.metrics` from arriving); the only additions kept are RTM, the `transcribe_*` flags, `enable_metrics`/`enable_error_message` (same as the original recipe), and the greeting, prompt, and optional `thinking_level`. `asr`, `llm`, and `tts` must never appear.
+- Do not add extra keys to the `/join` body (`idle_timeout`, `enable_tools`, `turn_detection`), and do not override the SDK defaults (`advanced_features.enable_mllm`, URL, `audio_scenario`) and never add `mllm.enable` (it stops RTM `message.metrics` from arriving); the only additions kept are RTM, the `transcribe_*` flags, `enable_metrics`/`enable_error_message` (same as the original recipe), and the greeting, prompt, `Aoede` voice, and optional `thinking_level`. `asr`, `llm`, and `tts` must never appear.
 - Do not replace `RtcTokenBuilder.buildTokenWithRtm` with an RTC-only token builder.
 - Do not hide SDK requirements in side files; all agent-facing guidance belongs in `AGENTS.md`.
 

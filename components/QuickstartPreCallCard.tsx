@@ -1,81 +1,49 @@
 'use client';
 
+import Image from 'next/image';
 import { Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { ModelSelect } from './ModelSelect';
-import { ThinkingLevelChoice } from './ThinkingLevelChoice';
-import {
-  MODEL_OPTIONS,
-  supportsThinkingLevel,
-  type SupportedModel,
-  type ThinkingLevel,
-} from '@/lib/gemini-live-models';
 
 type QuickstartPreCallCardProps = {
   isLoading: boolean;
   error: string | null;
   onStartConversation: () => void;
-  model: SupportedModel;
-  onModelChange: (model: SupportedModel) => void;
-  thinkingLevel: ThinkingLevel | undefined;
-  onThinkingLevelChange: (level: ThinkingLevel | undefined) => void;
 };
 
 export function QuickstartPreCallCard({
   isLoading,
   error,
   onStartConversation,
-  model,
-  onModelChange,
-  thinkingLevel,
-  onThinkingLevelChange,
 }: QuickstartPreCallCardProps) {
   return (
-    <div
-      className="mx-auto flex w-[min(92vw,26.25rem)] animate-fade-up flex-col items-center rounded-[20px] border border-[#2b2b2b] px-10 py-10 text-center shadow-[0_10px_24px_rgba(0,0,0,0.28)]"
-      style={{
-        backgroundImage:
-          'linear-gradient(164.988deg, rgba(54,54,54,0.2) 1.0596%, rgba(0,0,0,0) 96.089%), linear-gradient(90deg, rgb(16,16,16) 0%, rgb(16,16,16) 100%)',
-      }}
-    >
-      <h1 className="text-[28px] font-medium leading-[1.2] text-white">
-        Try Agora&apos;s Voice Agent
+    <div className="mx-auto flex w-[min(92vw,26.25rem)] animate-fade-up flex-col items-center rounded-[20px] border border-border bg-card px-6 py-10 text-center shadow-[0_10px_24px_rgba(0,0,0,0.28)] sm:px-10">
+      <Image src="/nani.svg" alt="" width={128} height={128} priority />
+      <h1 lang="mwr" className="mt-6 text-[28px] font-semibold leading-[1.4] text-foreground">
+        धापू नानी री कहाणियां
       </h1>
-      <p className="mt-[14px] text-sm font-medium leading-6 text-muted-foreground">
-        Pick a Gemini Live model and start talking.
+      <p className="mt-2 text-sm leading-6 text-muted-foreground">
+        Rajasthani folk tales, told in Marwadi by Dhapu Nani. Talk to her in
+        Marwadi, Hindi or English.
       </p>
-
-      <ModelSelect label="Model" options={MODEL_OPTIONS} value={model} onChange={onModelChange} disabled={isLoading} />
-
-      {/* Plain Gemini 3.8 Live has no thinking level, so the slider is hidden. */}
-      {supportsThinkingLevel(model) && (
-        <ThinkingLevelChoice
-          thinkingLevel={thinkingLevel}
-          onThinkingLevelChange={onThinkingLevelChange}
-          disabled={isLoading}
-        />
-      )}
 
       <Button
         onClick={onStartConversation}
         disabled={isLoading}
-        className="mt-6 h-10 w-full rounded-lg border border-primary bg-primary text-sm font-medium text-black hover:border-white hover:bg-white hover:text-black disabled:hover:border-primary disabled:hover:bg-primary disabled:hover:text-black"
-        aria-label={
-          isLoading
-            ? 'Starting conversation with AI agent'
-            : 'Start conversation with AI agent'
-        }
+        className="mt-6 h-12 w-full rounded-lg text-base font-semibold"
       >
         {isLoading ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" />
-            Starting...
+            Calling Nani...
           </>
         ) : (
-          'Start Conversation'
+          <>
+            <span lang="mwr">कहाणी सुणो</span> · Start a story
+          </>
         )}
       </Button>
-      {error && <p className="mt-3 text-xs text-destructive">{error}</p>}
+      <p className="mt-3 text-xs text-muted-foreground">Uses your microphone.</p>
+      {error && <p role="alert" className="mt-3 text-xs text-destructive">{error}</p>}
     </div>
   );
 }

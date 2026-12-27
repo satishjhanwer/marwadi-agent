@@ -38,10 +38,6 @@ import {
 } from './ConversationErrorCard';
 import { ConnectionStatusPanel } from './ConnectionStatusPanel';
 import { QuickstartConversationLayout } from './QuickstartConversationLayout';
-import {
-  QuickstartPipelineMetrics,
-  type QuickstartAgentMetric,
-} from './QuickstartPipelineMetrics';
 import { QuickstartTranscriptPanel } from './QuickstartTranscriptPanel';
 import type { ConversationComponentProps } from '@/types/conversation';
 
@@ -92,7 +88,6 @@ function isRtmSalStatusPayload(value: unknown): value is RtmSalStatusPayload {
 
 export default function ConversationComponent({
   agoraData,
-  model,
   rtmClient,
   onTokenWillExpire,
   onEndConversation,
@@ -115,7 +110,6 @@ export default function ConversationComponent({
     TranscriptHelperItem<Partial<UserTranscription | AgentTranscription>>[]
   >([]);
   const [agentState, setAgentState] = useState<AgentState | null>(null);
-  const [agentMetrics, setAgentMetrics] = useState<QuickstartAgentMetric[]>([]);
   const [connectionIssues, setConnectionIssues] = useState<ConnectionIssue[]>(
     [],
   );
@@ -240,9 +234,6 @@ export default function ConversationComponent({
         ai.on(AgoraVoiceAIEvents.AGENT_STATE_CHANGED, (_, event) =>
           setAgentState(event.state),
         );
-        ai.on(AgoraVoiceAIEvents.AGENT_METRICS, (_, metrics) => {
-          setAgentMetrics((prev) => [...prev, metrics].slice(-8));
-        });
         ai.on(AgoraVoiceAIEvents.MESSAGE_ERROR, (agentUserId, error) => {
           addConnectionIssue({
             id: `${Date.now()}-${agentUserId}-message-error-${error.code}`,
@@ -481,7 +472,6 @@ export default function ConversationComponent({
           onToggle={() => setIsConnectionDetailsOpen((open) => !open)}
         />
       }
-      pipelineMetrics={<QuickstartPipelineMetrics metrics={agentMetrics} model={model} />}
       transcriptPanel={
         <QuickstartTranscriptPanel
           messageList={messageList}
@@ -493,7 +483,7 @@ export default function ConversationComponent({
         <div
           className="relative flex h-full min-h-[20rem] w-full max-w-4xl items-center justify-center"
           role="region"
-          aria-label="AI agent status visualization"
+          aria-label="Nani's speaking status"
         >
           <AgentVisualizer state={visualizerState} size="lg" />
           {remoteUsers.map((user) => (

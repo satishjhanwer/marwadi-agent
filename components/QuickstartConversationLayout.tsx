@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 
 type QuickstartConversationLayoutProps = {
   statusPanel: ReactNode;
-  pipelineMetrics: ReactNode;
   transcriptPanel: ReactNode;
   visualizer: ReactNode;
   controls: ReactNode;
@@ -15,7 +14,6 @@ type QuickstartConversationLayoutProps = {
 
 export function QuickstartConversationLayout({
   statusPanel,
-  pipelineMetrics,
   transcriptPanel,
   visualizer,
   controls,
@@ -26,17 +24,17 @@ export function QuickstartConversationLayout({
       <header className="flex shrink-0 flex-col gap-4 border-b border-border px-4 py-4 md:h-[76px] md:flex-row md:items-center md:justify-between md:px-6 md:py-0">
         <div className="flex min-w-0 items-center gap-3">
           <Image
-            src="/agora-logo-mark.svg"
-            alt="Agora"
+            src="/nani.svg"
+            alt=""
             width={40}
             height={40}
             className="h-10 w-10 shrink-0 object-contain"
           />
           <div className="flex min-w-0 flex-col justify-center gap-1">
-            <span className="truncate text-lg font-semibold leading-none tracking-[-0.025em] text-foreground">
-              Agora Conversational AI
+            <span lang="mwr" className="truncate text-lg font-semibold leading-normal text-foreground">
+              धापू नानी
             </span>
-            {pipelineMetrics}
+            <span className="text-xs text-muted-foreground">Marwadi folk tales</span>
           </div>
         </div>
 
@@ -47,10 +45,8 @@ export function QuickstartConversationLayout({
             size="sm"
             className="h-8 rounded-md border border-destructive bg-transparent px-3 text-xs font-medium text-destructive hover:bg-destructive/10"
             onClick={onEndConversation}
-            aria-label="End conversation with AI agent"
-            title="End conversation"
           >
-            End Conversation
+            End story
           </Button>
         </div>
       </header>

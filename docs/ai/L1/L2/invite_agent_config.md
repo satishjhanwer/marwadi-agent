@@ -8,15 +8,15 @@ thinking_level? }` and reads only `NEXT_PUBLIC_AGORA_APP_ID`,
 constructs `AgoraClient` and an `Agent` with one `GeminiLive` provider. There is
 no separate STT, LLM, or TTS stage.
 
-The request model is `models/gemini-live-duplex-1` (Gemini Live Duplex 1, the default), `models/gemini-live-1`
-(Gemini Live 1), `gemini-4-live`, `models/gemini-3.8-live` or
+The request model is `models/gemini-live-1` (Gemini Live 1, the default and the only one the UI uses),
+`models/gemini-live-duplex-1` (Gemini Live Duplex 1), `gemini-4-live`, `models/gemini-3.8-live` or
 `models/gemini-3.8-live-extended-thinking`, mapped to `GeminiLiveDuplexModels.LiveDuplex1` /
 `GeminiLiveModels.Live1` / `Live4` / `Live38` / `Live38ExtendedThinking`. Gemini Live Duplex 1 is not a `GeminiLive` model: the route builds it with the SDK's `GeminiLiveDuplex` class (`GeminiLiveDuplexModels.LiveDuplex1`, vendor `gemini_duplex`), which sets the model ID, the Interactions URL and `turn_detection: { mode: "server_vad" }` itself. Other values return `400`, and a thinking
 level is rejected for plain 3.8. It follows the SDK's GA Gemini MLLM path: the SDK supplies
 `advanced_features.enable_mllm` (never `mllm.enable`), the URL
-(`https://generativelanguage.googleapis.com`), the `Puck` voice, the default
+(`https://generativelanguage.googleapis.com`), the default
 `audio_scenario`, and picks the endpoint from the
-model name; the route sets none of them.
+model name; the route sets none of them. The route sets the `Aoede` voice.
 
 - The agent gets the persona from
   `lib/agent-persona.ts` through typed `GeminiLive` options: `greetingMessage`
@@ -42,13 +42,13 @@ apart from the model. For `models/gemini-live-duplex-1` (vendor `gemini_duplex`)
   `instructions`, and `thinking_level` when selected.
 - Recipe additions (same as the original recipe): RTM
   (`enable_rtm`, `data_channel`), the `transcribe_*` flags, and
-  `enable_metrics`/`enable_error_message` for the latency chips and error panel,
+  `enable_metrics`/`enable_error_message` for metrics (not displayed) and the error panel,
   and the greeting, prompt, and optional thinking level.
   Removed: `idle_timeout`, `enable_string_uid`,
   `language_codes`, `turn_detection`, `failure_message`, `enable_tools`.
   `audio_scenario` and `enable_mllm` are SDK defaults, not recipe additions.
 - No `mllm.enable`. When it is in the body, alone or alongside `enable_mllm`,
-  RTM `message.metrics` never arrive (observed on every endpoint), so the latency chips stay empty. The SDK never sends it.
+  RTM `message.metrics` never arrive (observed on every endpoint). The SDK never sends it.
 
 The session binds to the
 requester's RTC channel; `/api/stop-conversation` stops it by agent ID through

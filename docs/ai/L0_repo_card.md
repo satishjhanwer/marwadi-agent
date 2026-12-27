@@ -1,6 +1,6 @@
 # agora-gemini-mllm-nextjs — Repo Card
 
-> Gemini Live conversational demo with a pre-call model dropdown (Gemini Live Duplex 1 by default, plus Gemini Live 1, Gemini 4 Live and the two 3.8 models) and an optional thinking level.
+> Marwadi folk-tale nani (Dhapu) voice app on Gemini Live 1, built from the Agora Gemini Live Next.js recipe.
 
 ## Identity
 
@@ -14,7 +14,7 @@
 | Recipe Role | base |
 | Recipe Version | 0.1.0 |
 | Recipe Status | experimental |
-| Last Reviewed | 2026-12-16 |
+| Last Reviewed | 2026-12-27 |
 
 ## L1 — Summaries
 

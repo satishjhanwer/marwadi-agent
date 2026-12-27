@@ -83,7 +83,6 @@ Agora Cloud
 - normalized transcript items and current in-progress turn
 - agent visualizer state derived from transport + semantic state
 - connection issue list and derived severity
-- recent metric window for stage latency chips
 
 ## Why the App Router Structure Matters
 

@@ -180,7 +180,7 @@ function verifyModelConstantsMatchSdk() {
     GEMINI_38_LIVE_EXTENDED_THINKING_MODEL === GeminiLiveModels.Live38ExtendedThinking,
     'gemini-3.8-live-extended-thinking ID should match the SDK',
   );
-  assert(DEFAULT_MODEL === GEMINI_LIVE_DUPLEX_1_MODEL, 'Gemini Live Duplex 1 should be the default model');
+  assert(DEFAULT_MODEL === GEMINI_LIVE_1_MODEL, 'Gemini Live 1 should be the default model (Duplex 1 is English only)');
   assert(
     JSON.stringify(THINKING_LEVELS) === JSON.stringify(GeminiThinkingLevels),
     'thinking levels should match the SDK GeminiThinkingLevels',
@@ -189,14 +189,6 @@ function verifyModelConstantsMatchSdk() {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type JoinJson = Record<string, any>;
-
-// Same persona text as the Go and Python recipes.
-const EXPECTED_GREETING = "Hi there! I'm Ada, your virtual assistant from Agora. How can I help?";
-const EXPECTED_INSTRUCTIONS = [
-  "You are Ada, an agentic developer advocate from Agora. You help developers understand and build with Agora's Conversational AI platform.",
-  'Agora is a real-time communications company. The product you represent is the Agora Conversational AI Engine.',
-  'If you do not know a specific fact about Agora, say so plainly and suggest checking docs.agora.io. Keep most replies to one or two sentences unless the user explicitly asks for more detail.',
-].join('\n\n');
 
 const GA_BASE = 'https://api-us-west-1.agora.io/api/conversational-ai-agent';
 const PREVIEW_BASE = 'https://us-west-1-preview.ai.agora.io/api/conversational-ai-agent';
@@ -231,13 +223,13 @@ async function verifyInviteAgentSuccess() {
 
   try {
     for (const selection of [
-      { body: {}, model: 'models/gemini-live-duplex-1' },
+      { body: {}, model: 'models/gemini-live-1' },
       { body: { model: 'models/gemini-live-1' }, model: 'models/gemini-live-1' },
       { body: { model: 'models/gemini-live-1', thinking_level: 'high' }, model: 'models/gemini-live-1', thinkingLevel: 'high' },
       { body: { model: 'models/gemini-live-duplex-1' }, model: 'models/gemini-live-duplex-1' },
       { body: { model: 'models/gemini-live-duplex-1', thinking_level: 'low' }, model: 'models/gemini-live-duplex-1', thinkingLevel: 'low' },
       { body: { model: 'gemini-4-live' }, model: 'gemini-4-live' },
-      { body: { thinking_level: 'low' }, model: 'models/gemini-live-duplex-1', thinkingLevel: 'low' },
+      { body: { thinking_level: 'low' }, model: 'models/gemini-live-1', thinkingLevel: 'low' },
       { body: { model: 'gemini-4-live', thinking_level: 'medium' }, model: 'gemini-4-live', thinkingLevel: 'medium' },
       { body: { model: 'gemini-4-live', thinking_level: 'high' }, model: 'gemini-4-live', thinkingLevel: 'high' },
       { body: { model: 'models/gemini-3.8-live' }, model: 'models/gemini-3.8-live' },
@@ -315,7 +307,7 @@ async function verifyInviteAgentSuccess() {
       assert(!('enable' in mllm), `${label} must not send mllm.enable (it suppresses RTM message.metrics)`);
       assert(mllm.api_key === 'fake-google-key', `${label} should send the Google key at mllm.api_key`);
       assert(mllm.params.model === selection.model, `${label} should send the selected model`);
-      assert(mllm.greeting_message === EXPECTED_GREETING,
+      assert(mllm.greeting_message === AGENT_GREETING,
         `${label} should send the shared greeting at mllm.greeting_message (every model, including Duplex 1)`);
       if (isDuplex) {
         // Gemini Live Duplex 1 uses the gemini_duplex vendor: Interactions URL,
@@ -337,7 +329,7 @@ async function verifyInviteAgentSuccess() {
           // Omitted when unset so the model uses its default.
           ...(selection.thinkingLevel ? ['thinking_level'] : []),
         ], `${label} mllm.params`);
-        assert(mllm.params.voice === 'Puck', `${label} should use the SDK default Gemini voice`);
+        assert(mllm.params.voice === 'Aoede', `${label} should use the female Aoede voice`);
         assert(mllm.params.transcribe_agent === true && mllm.params.transcribe_user === true,
           `${label} should keep the transcribe flags that feed the transcript panel`);
         assert(!('turn_detection' in mllm), `${label} must not send turn_detection`);
@@ -345,12 +337,12 @@ async function verifyInviteAgentSuccess() {
       for (const key of ['input_modalities', 'output_modalities', 'language_codes', 'language', 'google_search', 'failure_message']) {
         assert(!(key in mllm) && !(key in mllm.params), `${label} must not send ${key}`);
       }
-      assert(mllm.params.instructions === EXPECTED_INSTRUCTIONS,
+      assert(mllm.params.instructions === AGENT_INSTRUCTIONS,
         `${label} should send the shared system prompt at mllm.params.instructions`);
       assert(mllm.params.thinking_level === selection.thinkingLevel,
         `${label} should send thinking_level only when selected`);
-      assert(AGENT_GREETING === EXPECTED_GREETING && AGENT_INSTRUCTIONS === EXPECTED_INSTRUCTIONS,
-        'lib/agent-persona.ts should keep the persona text shared with the Go and Python recipes');
+      assert(AGENT_INSTRUCTIONS.includes('You are Dhapu') && AGENT_INSTRUCTIONS.includes('folk tales'),
+        'lib/agent-persona.ts should keep Dhapu in her folk-tale nani job');
     }
   } finally {
     globalThis.fetch = originalFetch;
@@ -472,14 +464,14 @@ function verifyClientModelRequests() {
   assert(MODEL_OPTIONS[0].id === DEFAULT_MODEL, 'the default model should be the first picker option');
   assert(
     JSON.stringify(MODEL_OPTIONS.map((option) => option.label)) ===
-      JSON.stringify(['Gemini Live Duplex 1', 'Gemini Live 1', 'Gemini 4 Live', 'Gemini 3.8 Live', 'Gemini 3.8 Extended Thinking']),
+      JSON.stringify(['Gemini Live 1', 'Gemini Live Duplex 1', 'Gemini 4 Live', 'Gemini 3.8 Live', 'Gemini 3.8 Extended Thinking']),
     'picker labels should match the documented names',
   );
   assert(
     JSON.stringify(MODEL_OPTIONS.map((option) => option.hint)) ===
       JSON.stringify([
-        'Default · English only · thinking level optional',
-        'Thinking level optional',
+        'Default · thinking level optional',
+        'English only · thinking level optional',
         'Thinking level optional',
         'Previous generation',
         'Previous generation · thinking level optional',

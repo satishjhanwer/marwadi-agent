@@ -31,7 +31,7 @@ function isSupportedThinkingLevel(value: unknown): value is GeminiThinkingLevel 
 // agentUid identifies the AI in the RTC channel — must match the client default.
 const agentUid = String(DEFAULT_AGENT_UID);
 
-// Gemini Live Duplex 1 is the default. Gemini Live 1 (GeminiLiveModels.Live1),
+// Gemini Live 1 (GeminiLiveModels.Live1) is the default. Gemini Live Duplex 1,
 // gemini-4-live, models/gemini-3.8-live and
 // models/gemini-3.8-live-extended-thinking are also accepted through the
 // request's `model` field. Duplex 1 uses the separate GeminiLiveDuplex vendor
@@ -141,7 +141,7 @@ export async function POST(request: NextRequest) {
           : new GeminiLive({
             apiKey: requireEnv('GOOGLE_API_KEY'),
             model: SDK_MODELS[selectedModel],
-            voice: 'Charon',
+            voice: 'Aoede', // female voice, to suit Dhapu
             // Persona (see lib/agent-persona.ts).
             instructions: AGENT_INSTRUCTIONS,
             greetingMessage: AGENT_GREETING,

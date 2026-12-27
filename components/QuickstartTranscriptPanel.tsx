@@ -46,12 +46,12 @@ export function QuickstartTranscriptPanel({
   return (
     <section
       className="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-2xl border border-border bg-card/20"
-      aria-label="Transcription panel"
+      aria-label="Story transcript"
     >
       <div className="flex h-14 shrink-0 items-center justify-between border-b border-border px-4">
         <div>
-          <h2 className="text-sm font-semibold text-foreground">Transcript</h2>
-          <p className="text-xs text-muted-foreground">Live voice turns</p>
+          <h2 lang="mwr" className="text-sm font-semibold text-foreground">कहाणी</h2>
+          <p className="text-xs text-muted-foreground">The story so far</p>
         </div>
       </div>
 
@@ -61,12 +61,12 @@ export function QuickstartTranscriptPanel({
       >
         {messages.length === 0 ? (
           <div className="flex h-full items-center justify-center text-center text-sm text-muted-foreground">
-            Start speaking to see the live transcript here.
+            Nani&apos;s words will appear here as she speaks.
           </div>
         ) : (
           messages.map((message, index) => {
             const isAgent = String(message.uid) === agentUID;
-            const label = isAgent ? 'Agent' : 'You';
+            const label = isAgent ? 'नानी' : 'You';
             const text = message.text?.trim();
             const time = formatMessageTime(message.createdAt);
 
@@ -82,8 +82,8 @@ export function QuickstartTranscriptPanel({
                 <div
                   className={`max-w-full whitespace-pre-wrap rounded-xl border px-3 py-2 text-sm leading-6 ${
                     isAgent
-                      ? 'border-[#2f2f2f] bg-[#212121] text-[#e7e7e7]'
-                      : 'border-[#d7d7d7] bg-[#fdfcfb] text-black'
+                      ? 'border-border bg-card text-card-foreground'
+                      : 'border-primary bg-primary text-primary-foreground'
                   }`}
                 >
                   {text || '...'}

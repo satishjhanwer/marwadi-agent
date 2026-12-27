@@ -27,7 +27,7 @@ types/               Shared TypeScript route/component contracts
 - `ConversationComponent.tsx`: RTC join, mic publish, toolkit init, transcript/metrics/issues state.
 - `QuickstartConversationLayout.tsx`: in-call framing and slots.
 - `QuickstartTranscriptPanel.tsx`: live transcript panel.
-- `QuickstartPipelineMetrics.tsx`: latency chips from metrics stream.
+- `QuickstartPipelineMetrics.tsx`: latency chips (kept, not rendered).
 - `ConnectionStatusPanel.tsx` + `ConversationErrorCard.tsx`: issue rendering/severity.
 
 ## Shared Logic (`lib`)
@@ -43,9 +43,9 @@ types/               Shared TypeScript route/component contracts
 
 ## Fast File Lookup
 
-- Change agent greeting/prompt text -> `lib/agent-persona.ts`.
+- Change agent greeting/prompt text or job (`JOB`) -> `lib/agent-persona.ts`.
 - Change agent model/VAD -> `app/api/invite-agent/route.ts`.
-- Change the default model or the dropdown options -> `lib/gemini-live-models.ts` (`DEFAULT_MODEL`, `MODEL_OPTIONS`) and `components/ModelSelect.tsx`.
+- Change the default model -> `DEFAULT_MODEL` in `lib/gemini-live-models.ts`. `components/ModelSelect.tsx` and `components/ThinkingLevelChoice.tsx` are kept but not rendered.
 - Change token policy/channel naming -> `app/api/generate-agora-token/route.ts`.
 - Change transcript mapping behavior -> `lib/conversation.ts` + `components/ConversationComponent.tsx`.
 - Change session bootstrap UX -> `components/LandingPage.tsx`.

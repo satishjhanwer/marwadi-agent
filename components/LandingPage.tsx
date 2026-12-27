@@ -13,13 +13,6 @@ import type {
 import { ErrorBoundary } from './ErrorBoundary';
 import { LoadingSkeleton } from './LoadingSkeleton';
 import { QuickstartPreCallCard } from './QuickstartPreCallCard';
-import {
-  DEFAULT_MODEL,
-  buildModelRequestFields,
-  resolveThinkingLevel,
-  type SupportedModel,
-  type ThinkingLevel,
-} from '@/lib/gemini-live-models';
 
 // Dynamically import the ConversationComponent with ssr disabled
 const ConversationComponent = dynamic(() => import('./ConversationComponent'), {
@@ -63,12 +56,9 @@ const AgoraProvider = dynamic(
 
 export default function LandingPage() {
   const [showConversation, setShowConversation] = useState(false);
-  // undefined = model default: the route omits mllm.params.thinking_level.
-  const [model, setModel] = useState<SupportedModel>(DEFAULT_MODEL);
-  const [thinkingLevel, setThinkingLevel] = useState<ThinkingLevel | undefined>(undefined);
 
   // Preload heavy modules on mount so they're already cached when the user
-  // clicks "Try it Now" — eliminates the ~1.8s dynamic-import delay.
+  // starts a story — eliminates the ~1.8s dynamic-import delay.
   useEffect(() => {
     import('agora-rtc-react').catch(() => {});
     import('agora-rtm').catch(() => {});
@@ -108,9 +98,6 @@ export default function LandingPage() {
           body: JSON.stringify({
             requester_id: responseData.uid,
             channel_name: responseData.channel,
-            // The selected model, plus a thinking level only when the model
-            // supports one and one is set (omitted so the model default applies).
-            ...buildModelRequestFields(model, thinkingLevel),
           } as ClientStartRequest),
         })
           .then(async (res) => {
@@ -145,7 +132,7 @@ export default function LandingPage() {
       setAgoraData({ ...responseData, agentId: agentData?.agent_id });
       setShowConversation(true);
     } catch (err) {
-      setError('Failed to start conversation. Please try again.');
+      setError('Could not reach Nani. Please try again.');
       console.error('Error starting conversation:', err);
     } finally {
       setIsLoading(false);
@@ -215,7 +202,7 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="relative flex h-dvh min-h-screen flex-col overflow-hidden bg-background text-foreground">
+    <div className="relative flex h-dvh min-h-screen flex-col overflow-hidden bandhani bg-background text-foreground">
       {/* Hero shell: either shows the pre-call CTA or swaps in the live conversation experience. */}
       <div
         className={`flex min-h-0 flex-1 flex-col ${
@@ -236,22 +223,13 @@ export default function LandingPage() {
               isLoading={isLoading}
               error={error}
               onStartConversation={handleStartConversation}
-              model={model}
-              onModelChange={(next) => {
-                setModel(next);
-                // Drop the level when the new model cannot take one.
-                setThinkingLevel((level) => resolveThinkingLevel(next, level));
-              }}
-              thinkingLevel={thinkingLevel}
-              onThinkingLevelChange={setThinkingLevel}
             />
           ) : agoraData && rtmClient ? (
             <>
               {/* Non-fatal invite warning: the browser session can still render even if agent start failed. */}
               {agentJoinError && (
                 <div className="p-3 bg-destructive/10 rounded-md text-destructive text-sm max-w-sm">
-                  Failed to connect with AI agent. The conversation may not work
-                  as expected.
+                  Nani could not join. End the call and try again.
                 </div>
               )}
               {/* Browser-only conversation mount: RTC provider, error boundary, and lazy-loaded call UI. */}
@@ -260,7 +238,6 @@ export default function LandingPage() {
                   <AgoraProvider>
                     <ConversationComponent
                       agoraData={agoraData}
-                      model={model}
                       rtmClient={rtmClient}
                       onTokenWillExpire={handleTokenWillExpire}
                       onEndConversation={handleEndConversation}
@@ -272,7 +249,7 @@ export default function LandingPage() {
           ) : (
             /* Fallback if session bootstrap partially succeeded but required state is missing. */
             <p className="text-sm text-muted-foreground">
-              Failed to load conversation data.
+              Could not load the story. Refresh and try again.
             </p>
           )}
         </div>

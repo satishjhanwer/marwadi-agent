@@ -24,7 +24,7 @@ Failure response: `{ "error": string, "details"?: string }` with `500`.
 Body (`ClientStartRequest`):
 
 ```json
-{ "requester_id": "1234", "channel_name": "ai-conversation-...", "model": "models/gemini-live-duplex-1", "thinking_level": "high" }
+{ "requester_id": "1234", "channel_name": "ai-conversation-...", "model": "models/gemini-live-1", "thinking_level": "high" }
 ```
 
 Success (`AgentResponse`):
@@ -33,7 +33,7 @@ Success (`AgentResponse`):
 { "agent_id": "...", "create_ts": 1710000000, "state": "RUNNING" }
 ```
 
-`model` is optional and defaults to `models/gemini-live-duplex-1` (Gemini Live Duplex 1). It may also be `models/gemini-live-1`, `gemini-4-live`, `models/gemini-3.8-live` or `models/gemini-3.8-live-extended-thinking`; anything else returns `400`. `thinking_level` is rejected for `models/gemini-3.8-live`.
+`model` is optional and defaults to `models/gemini-live-1` (Gemini Live 1). It may also be `models/gemini-live-duplex-1`, `gemini-4-live`, `models/gemini-3.8-live` or `models/gemini-3.8-live-extended-thinking`; anything else returns `400`. `thinking_level` is rejected for `models/gemini-3.8-live`.
 `thinking_level` (`low`, `medium`, `high`) is optional; when omitted, no
 `thinking_level` is sent (model default). The SDK routes the model to the
 correct endpoint automatically. Validation failures return `400`;
@@ -53,7 +53,7 @@ Responses:
 
 - RTM transcript, state, metrics, and error events consumed through the `AgoraVoiceAI` event emitter. The request sets `enable_metrics` and `enable_error_message`; metrics arrive only because the body enables MLLM with `advanced_features.enable_mllm` and has no `mllm.enable`.
 - Raw RTM `message` event parsed as fallback for `message.error` and `message.sal_status` payloads.
-- `AGENT_METRICS` payloads displayed by `QuickstartPipelineMetrics`.
+- `AGENT_METRICS` payloads are not displayed; `QuickstartPipelineMetrics` is kept but not rendered.
 
 ## Environment Contract
 
@@ -68,11 +68,11 @@ Optional and behavior-affecting:
 
 The agent UID is a constant in the demo. The route sends the greeting
 (`mllm.greeting_message`) and system prompt (`mllm.params.instructions`) from `lib/agent-persona.ts`.
-The model and thinking level are selected in the pre-call UI. The client builds the `model` and `thinking_level` fields with `buildModelRequestFields` in `lib/gemini-live-models.ts`, which drops the level for `models/gemini-3.8-live`.
+The client sends neither `model` nor `thinking_level`, so the route uses `DEFAULT_MODEL` and the model default level. `buildModelRequestFields` in `lib/gemini-live-models.ts` builds those fields if a picker is added back.
 
 ## Test Coverage for Interfaces
 
-- `scripts/verify-api-contracts.ts` asserts token generation, input validation, env failures, SSE framing cases, and the exact `/join` key sets per thinking level, the shared greeting/prompt text (SDK-selected host and headers, no `asr`/`llm`/`tts`). It also checks the dropdown options and that the client sends each model and never sends a thinking level for plain 3.8.
+- `scripts/verify-api-contracts.ts` asserts token generation, input validation, env failures, SSE framing cases, and the exact `/join` key sets per thinking level, the persona greeting/prompt (SDK-selected host and headers, no `asr`/`llm`/`tts`). It also checks the `MODEL_OPTIONS` list and that `buildModelRequestFields` never adds a thinking level for plain 3.8.
 
 ## Shared Client-Side Interfaces
 

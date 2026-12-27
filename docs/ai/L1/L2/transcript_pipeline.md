@@ -42,7 +42,7 @@ This avoids showing optimistic speech/listen states while transport is degraded.
 
 Handled signals:
 
-- `AGENT_METRICS` for per-stage latency chips.
+- `AGENT_METRICS` is available but not subscribed to.
 - `MESSAGE_ERROR` and `AGENT_ERROR` for surfaced issues.
 - `MESSAGE_SAL_STATUS` for registration failures (`VP_REGISTER_FAIL`, `VP_REGISTER_DUPLICATE`).
 
