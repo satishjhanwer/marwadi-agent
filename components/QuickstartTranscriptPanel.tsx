@@ -45,12 +45,12 @@ export function QuickstartTranscriptPanel({
 
   return (
     <section
-      className="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-2xl border border-border bg-card/20"
+      className="story-page flex h-full min-h-0 w-full flex-col overflow-hidden rounded-2xl"
       aria-label="Story transcript"
     >
       <div className="flex h-14 shrink-0 items-center justify-between border-b border-border px-4">
         <div>
-          <h2 lang="mwr" className="text-sm font-semibold text-foreground">कहाणी</h2>
+          <h2 lang="mwr" className="font-display text-xl leading-tight text-foreground">कहाणी</h2>
           <p className="text-xs text-muted-foreground">The story so far</p>
         </div>
       </div>

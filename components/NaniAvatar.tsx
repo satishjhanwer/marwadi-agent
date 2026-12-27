@@ -20,7 +20,6 @@ const CAPTIONS: Partial<Record<AgentVisualizerState, [marwadi: string, english: 
 };
 
 const STORY_SHAPES = ['👑', '🐪', '🦚', '🐘', '🏰', '🦁'];
-const STARS = [[105, 215], [128, 160], [165, 122], [205, 78], [262, 62], [300, 92], [372, 200], [388, 250], [92, 270], [350, 172]];
 
 export function NaniAvatar({ state, getVolume, className = '' }: NaniAvatarProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -45,12 +44,13 @@ export function NaniAvatar({ state, getVolume, className = '' }: NaniAvatarProps
   return (
     <div ref={rootRef} data-state={state} className={`nani flex flex-col items-center ${className}`}>
       <div className="relative min-h-0 w-full flex-1">
-        <svg viewBox="40 0 400 470" className="h-full w-full" aria-hidden="true">
+        <div className="nani-halo" aria-hidden="true" />
+        <svg viewBox="40 0 400 470" className="relative h-full w-full" aria-hidden="true">
           <defs>
-            <linearGradient id="nani-sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#141d4d" />
-              <stop offset=".6" stopColor="#3b3f8f" />
-              <stop offset="1" stopColor="#b8577a" />
+            <linearGradient id="nani-room" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#4a1238" />
+              <stop offset=".55" stopColor="#9c3a35" />
+              <stop offset="1" stopColor="#e58a35" />
             </linearGradient>
             <radialGradient id="nani-glow">
               <stop offset="0" stopColor="#ffc65c" stopOpacity=".75" />
@@ -60,23 +60,22 @@ export function NaniAvatar({ state, getVolume, className = '' }: NaniAvatarProps
               <circle cx="5" cy="5" r="1.8" fill="#ffe3a6" />
               <circle cx="16" cy="16" r="1.8" fill="#fff" />
             </pattern>
+            <pattern id="nani-jaali" width="36" height="36" patternUnits="userSpaceOnUse">
+              <path d="M18 2Q22 14 34 18Q22 22 18 34Q14 22 2 18Q14 14 18 2Z" fill="none" stroke="#ffc65c" strokeWidth="1.5" />
+            </pattern>
             <clipPath id="nani-arch">
               <path d="M60 460V190Q60 150 90 140Q95 100 135 95Q150 55 195 55Q215 25 240 15Q265 25 285 55Q330 55 345 95Q385 100 390 140Q420 150 420 190V460Z" />
             </clipPath>
           </defs>
 
           <g clipPath="url(#nani-arch)">
-            <rect x="40" width="400" height="470" fill="url(#nani-sky)" />
-            {STARS.map(([x, y], i) => (
-              <circle key={x} cx={x} cy={y} r={i % 3 ? 1.6 : 2.4} fill="#fff" className="nani-star" style={{ animationDelay: `${i * 0.4}s` }} />
-            ))}
-            <circle cx="345" cy="135" r="24" fill="#ffeec2" />
-            <circle cx="336" cy="129" r="4" fill="#efd79d" />
-            <circle cx="352" cy="143" r="3" fill="#efd79d" />
-            {/* Fort on the hill, then dunes. */}
-            <path d="M60 345L95 318V288H104V280H112V288H122V268H130V260H140V268H148V300H300V282H310V272H320V282H332V262H342V254H352V262H362V290H378V312L420 340V470H60Z" fill="#2b2a66" />
-            <path d="M60 372Q140 330 240 362T420 350V470H60Z" fill="#a04a63" />
-            <path d="M60 402Q170 365 270 396T420 388V470H60Z" fill="#7d3555" />
+            <rect x="40" width="400" height="470" fill="url(#nani-room)" />
+            <rect x="40" width="400" height="470" fill="url(#nani-jaali)" opacity=".3" />
+            <circle cx="240" cy="200" r="190" fill="url(#nani-glow)" opacity=".7" />
+            {/* Curtains. */}
+            <path d="M60 130Q120 210 98 300Q92 330 60 350Z" fill="#137a70" />
+            <path d="M420 130Q360 210 382 300Q388 330 420 350Z" fill="#137a70" />
+            <path d="M66 298Q86 306 101 292M414 298Q394 306 379 292" fill="none" stroke="#fbc94a" strokeWidth="6" strokeLinecap="round" />
 
             <circle cx="112" cy="400" r="95" fill="url(#nani-glow)" className="nani-glow" />
 
@@ -181,8 +180,8 @@ export function NaniAvatar({ state, getVolume, className = '' }: NaniAvatarProps
       </div>
       {caption && (
         <p className="shrink-0 pt-3 text-center">
-          <span lang="mwr" className="block text-lg font-semibold text-foreground">{caption[0]}</span>
-          <span className="text-xs text-muted-foreground">{caption[1]}</span>
+          <span lang="mwr" className="block font-display text-2xl text-foreground">{caption[0]}</span>
+          <span className="text-xs text-foreground/80">{caption[1]}</span>
         </p>
       )}
     </div>

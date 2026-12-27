@@ -21,7 +21,7 @@ export function QuickstartConversationLayout({
 }: QuickstartConversationLayoutProps) {
   return (
     <div className="flex min-h-0 flex-1 flex-col text-left">
-      <header className="flex shrink-0 flex-col gap-4 border-b border-border px-4 py-4 md:h-[76px] md:flex-row md:items-center md:justify-between md:px-6 md:py-0">
+      <header className="flex h-[76px] shrink-0 items-center justify-between gap-4 border-b border-border bg-background/60 px-4 backdrop-blur-md md:px-6">
         <div className="flex min-w-0 items-center gap-3">
           <Image
             src="/nani.svg"
@@ -31,7 +31,7 @@ export function QuickstartConversationLayout({
             className="h-10 w-10 shrink-0 object-contain"
           />
           <div className="flex min-w-0 flex-col justify-center gap-1">
-            <span lang="mwr" className="truncate text-lg font-semibold leading-normal text-foreground">
+            <span lang="mwr" className="gold-text truncate font-display text-2xl leading-normal">
               धापू नानी
             </span>
             <span className="text-xs text-muted-foreground">Marwadi folk tales</span>
@@ -56,7 +56,7 @@ export function QuickstartConversationLayout({
           {transcriptPanel}
         </aside>
 
-        <main className="order-1 flex min-h-0 flex-1 flex-col lg:order-2 lg:border-l lg:border-border/80 lg:pl-6">
+        <main className="order-1 flex min-h-0 flex-1 flex-col lg:order-2 lg:pl-6">
           <div className="flex min-h-0 flex-1 flex-col pb-2 pt-3 md:pb-6">
             <div className="flex min-h-0 flex-1 items-center justify-center">
               {visualizer}

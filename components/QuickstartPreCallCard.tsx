@@ -16,34 +16,38 @@ export function QuickstartPreCallCard({
   onStartConversation,
 }: QuickstartPreCallCardProps) {
   return (
-    <div className="mx-auto flex w-[min(92vw,26.25rem)] animate-fade-up flex-col items-center rounded-[20px] border border-border bg-card px-6 py-6 text-center shadow-[0_10px_24px_rgba(0,0,0,0.28)] sm:px-10">
-      <NaniAvatar state="ambient" className="h-[min(42dvh,20rem)] w-full" />
-      <h1 lang="mwr" className="mt-4 text-[28px] font-semibold leading-[1.4] text-foreground">
-        धापू नानी री कहाणियां
-      </h1>
-      <p className="mt-2 text-sm leading-6 text-muted-foreground">
-        Rajasthani folk tales, told in Marwadi by Dhapu Nani. Talk to her in
-        Marwadi, Hindi or English.
-      </p>
+    <div className="mx-auto flex w-full max-w-6xl animate-fade-up flex-col items-center gap-4 pt-10 text-center lg:flex-row-reverse lg:gap-12 lg:text-left">
+      <NaniAvatar state="ambient" className="h-[min(44dvh,24rem)] w-full lg:h-[min(72dvh,38rem)] lg:flex-1" />
 
-      <Button
-        onClick={onStartConversation}
-        disabled={isLoading}
-        className="mt-6 h-12 w-full rounded-lg text-base font-semibold"
-      >
-        {isLoading ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" />
-            Calling Nani...
-          </>
-        ) : (
-          <>
-            <span lang="mwr">कहाणी सुणो</span> · Start a story
-          </>
-        )}
-      </Button>
-      <p className="mt-3 text-xs text-muted-foreground">Uses your microphone.</p>
-      {error && <p role="alert" className="mt-3 text-xs text-destructive">{error}</p>}
+      <div className="flex w-full max-w-md flex-col items-center lg:max-w-none lg:flex-1 lg:items-start">
+        <h1 lang="mwr" className="gold-text font-display text-[clamp(2rem,9.5vw,5.25rem)] lg:text-[clamp(4rem,7vw,5.25rem)] leading-[1.3]">
+          धापू नानी <br className="hidden lg:block" />
+          री कहाणियां
+        </h1>
+        <p className="mt-2 max-w-md text-base leading-7 text-foreground/85 lg:text-lg">
+          Rajasthani folk tales, told in Marwadi by Dhapu Nani. Talk to her in
+          Marwadi, Hindi or English.
+        </p>
+
+        <Button
+          onClick={onStartConversation}
+          disabled={isLoading}
+          className="lamp-button mt-6 h-14 w-full rounded-full px-10 text-lg font-semibold sm:w-auto"
+        >
+          {isLoading ? (
+            <>
+              <Loader2 className="h-5 w-5 animate-spin" />
+              Calling Nani...
+            </>
+          ) : (
+            <>
+              <span lang="mwr">कहाणी सुणो</span> · Start a story
+            </>
+          )}
+        </Button>
+        <p className="mt-3 text-xs text-foreground/75">Uses your microphone.</p>
+        {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
+      </div>
     </div>
   );
 }

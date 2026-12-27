@@ -25,6 +25,7 @@ types/               Shared TypeScript route/component contracts
 
 - `LandingPage.tsx`: pre-call shell, token/invite/RTM bootstrap, conversation mount/unmount.
 - `ConversationComponent.tsx`: RTC join, mic publish, toolkit init, transcript/metrics/issues state.
+- `StoryScene.tsx`: decorative page background; no state besides the pre-call garland.
 - `NaniAvatar.tsx`: animated Nani; state sets her pose, remote audio level drives lip sync (`--mouth`).
 - `QuickstartConversationLayout.tsx`: in-call framing and slots.
 - `QuickstartTranscriptPanel.tsx`: live transcript panel.
