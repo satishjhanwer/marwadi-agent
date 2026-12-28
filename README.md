@@ -2,6 +2,8 @@
 
 Talk to Dhapu, a Marwadi-speaking nani from Jodhpur, and listen to Rajasthani folk tales in your browser with a live transcript. Built with Next.js and Gemini Live 1 (`models/gemini-live-1`) on Agora Conversational AI Engine, from the `agora-gemini-mllm-nextjs` recipe.
 
+![Start screen: Dhapu Nani in a Rajasthani arch at night, beside the title and a Start a story button](docs/images/nani-cover.webp)
+
 ## Prerequisites
 
 - Node.js 26+ and [pnpm](https://pnpm.io/)
