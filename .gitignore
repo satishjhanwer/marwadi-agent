@@ -155,3 +155,6 @@ venv/
 
 # VS Code Local History (contains copies of .env files)
 .history/
+
+# Git Bash crash dumps
+*.stackdump
