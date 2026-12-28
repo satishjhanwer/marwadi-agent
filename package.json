@@ -4,7 +4,7 @@
   "description": "Dhapu Nani: Marwadi folk tales by voice, on Gemini Live 1 and Agora Conversational AI",
   "private": true,
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "scripts": {
     "doctor": "node scripts/doctor.mjs",
@@ -39,7 +39,7 @@
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
-    "@types/node": "^22.20.8",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",

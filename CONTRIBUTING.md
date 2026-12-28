@@ -6,7 +6,7 @@ Thank you for your interest in contributing! This document provides guidelines f
 
 ### Prerequisites
 
-- Node.js 22 or higher (see `engines` in `package.json`)
+- Node.js 26 or higher (see `engines` in `package.json`)
 - pnpm 8.x or higher
 - An Agora account with Conversational AI enabled
 
@@ -15,8 +15,8 @@ Thank you for your interest in contributing! This document provides guidelines f
 1. Fork and clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/agora-gemini-mllm-nextjs.git
-cd agora-gemini-mllm-nextjs
+git clone https://github.com/YOUR_USERNAME/marwadi-agent.git
+cd marwadi-agent
 ```
 
 2. Install dependencies:

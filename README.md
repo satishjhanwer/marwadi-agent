@@ -4,15 +4,15 @@ Talk to Dhapu, a Marwadi-speaking nani from Jodhpur, and listen to Rajasthani fo
 
 ## Prerequisites
 
-- Node.js 22+ and [pnpm](https://pnpm.io/)
+- Node.js 26+ and [pnpm](https://pnpm.io/)
 - An Agora project with an App ID and App Certificate ([Agora Console](https://console.agora.io/))
 - A Google API key with access to the Gemini Live models
 
 ## Setup
 
 ```bash
-git clone https://github.com/AgoraIO-Community/agora-gemini-mllm-nextjs.git
-cd agora-gemini-mllm-nextjs
+git clone https://github.com/satishjhanwer/marwadi-agent.git
+cd marwadi-agent
 pnpm install
 cp .env.local.example .env.local
 pnpm dev

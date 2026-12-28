@@ -11,8 +11,8 @@ function fail(message) {
 }
 
 const majorVersion = Number.parseInt(process.versions.node.split('.')[0], 10);
-if (Number.isNaN(majorVersion) || majorVersion < 22) {
-  fail(`Node.js 22 or newer is required. Current version: ${process.versions.node}`);
+if (Number.isNaN(majorVersion) || majorVersion < 26) {
+  fail(`Node.js 26 or newer is required. Current version: ${process.versions.node}`);
 }
 
 if (!process.env.npm_config_user_agent?.includes('pnpm')) {

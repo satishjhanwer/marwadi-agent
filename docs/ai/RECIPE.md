@@ -29,7 +29,7 @@ Build or run a Next.js app where a user talks to a voice agent in the browser. T
 
 ## Stack and prerequisites
 
-- Node.js 22 or newer (`engines.node` is `>=22`, `.nvmrc` is `24`) and pnpm.
+- Node.js 26 or newer (`engines.node` is `>=26`, `.nvmrc` is `26`) and pnpm.
 - Next.js 16 (App Router), React 19, TypeScript.
 - Agora SDKs: `agora-agents` `2.21.0` (server, builds and starts the agent), `agora-agent-client-toolkit` `2.11.1`, `agora-agent-uikit` `1.1.0`, `agora-rtc-sdk-ng`, `agora-rtc-react`, `agora-rtm`, `agora-token`.
 - An Agora project with an App ID and App Certificate, from [Agora Console](https://console.agora.io/).
@@ -38,8 +38,8 @@ Build or run a Next.js app where a user talks to a voice agent in the browser. T
 ## Quick start
 
 ```bash
-git clone https://github.com/AgoraIO-Community/agora-gemini-mllm-nextjs.git
-cd agora-gemini-mllm-nextjs
+git clone https://github.com/satishjhanwer/marwadi-agent.git
+cd marwadi-agent
 pnpm install
 cp .env.local.example .env.local
 ```

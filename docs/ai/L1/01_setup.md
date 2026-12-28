@@ -4,7 +4,7 @@
 
 ## Runtime Requirements
 
-- Node.js `>=22` (`package.json` engines field).
+- Node.js `>=26` (`package.json` engines field).
 - `pnpm` package manager.
 - Agora CLI (`agora`) for project binding and environment bootstrap.
 - Agora project with Conversational AI enabled.
