@@ -4,6 +4,8 @@ Talk to Dhapu, a Marwadi-speaking nani from Jodhpur, and listen to Rajasthani fo
 
 ![Start screen: Dhapu Nani in a Rajasthani arch at night, beside the title and a Start a story button](docs/images/nani-cover.webp)
 
+[Watch the demo video](https://github.com/satishjhanwer/marwadi-agent/releases/download/demo-video/dhapu-nani-demo.mp4) (1:47, with sound): a real call where Nani tells the fox and grapes story.
+
 ## Prerequisites
 
 - Node.js 26+ and [pnpm](https://pnpm.io/)
